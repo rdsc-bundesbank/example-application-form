@@ -1,9 +1,14 @@
 # research-form-example
 
+[![Test and deploy](https://github.com/rdsc-bundesbank/example-application-form/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/rdsc-bundesbank/example-application-form/actions/workflows/deploy-pages.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-2ea44f?logo=github)](https://rdsc-bundesbank.github.io/example-application-form/)
+
 A **boilerplate** research-data application built on
 [`@rdsc/research-form-core`](https://www.npmjs.com/package/@rdsc/research-form-core)
 with entirely made-up datasets. Copy this repository as a starting point for a new research data
 centre: replace the example configuration with your own and keep the engine.
+
+**[Open the live demo](https://rdsc-bundesbank.github.io/example-application-form/)**
 
 The engine contains no institution-specific logic. Before deploying a fork, replace:
 
