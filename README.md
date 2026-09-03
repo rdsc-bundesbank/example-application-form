@@ -1,4 +1,4 @@
-# research-form-example
+# example-application-form
 
 [![Test and deploy](https://github.com/rdsc-bundesbank/example-application-form/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/rdsc-bundesbank/example-application-form/actions/workflows/deploy-pages.yml)
 [![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-2ea44f?logo=github)](https://rdsc-bundesbank.github.io/example-application-form/)
