@@ -3,20 +3,28 @@
 A **boilerplate** research-data application built on
 [`@rdsc/research-form-core`](https://www.npmjs.com/package/@rdsc/research-form-core)
 with entirely made-up datasets. Copy this repository as a starting point for a new research data
-centre: replace the content in `src/content` with your own and keep the engine.
+centre: replace the example configuration with your own and keep the engine.
 
-Everything a centre customises lives in `src/content` (datasets, identifiers,
-certifications, required documents, feature flags, branding). The engine renders
-from that content and contains no institution-specific logic of its own.
+The engine contains no institution-specific logic. Before deploying a fork, replace:
+
+- `src/content/` for form fields, documents, rules, and feature flags.
+- `src/data/` for the dataset catalogue, identifier metadata, and linkages.
+- `src/content/exampleContentPack.ts` for the application ID, branding, modes, and dataset options.
+- `src/style/custom.css` for local styling.
+- `index.html` for the browser title and document metadata.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173  (external.html = external, internal.html = internal)
+npm run dev:external  # external form at http://localhost:5173
+npm run dev:internal  # internal form at http://localhost:5173
 npm test
-npm run build    # -> dist/
+npm run build         # -> dist/external.html and dist/internal.html
 ```
+
+`npm run dev` is an alias for the external form. The `external.html` and
+`internal.html` files are production build artifacts, not dev-server entry points.
 
 ## Engine dependency
 

@@ -6,7 +6,7 @@ import { test, expect } from '@playwright/test';
  * dialog (cancel) so nothing is wiped / reloaded.
  */
 test('Clear form asks for confirmation via the engine helper', async ({ page }) => {
-  await page.goto('/internal.html');
+  await page.goto('/');
 
   let dialogMessage = '';
   page.once('dialog', (dialog) => {

@@ -11,7 +11,7 @@ test('dataset justification (common extra field) is required, then saves', async
   // Accept any stray window.alert/confirm (e.g. the "select a part" alert).
   page.on('dialog', (dialog) => dialog.accept());
 
-  await page.goto('/internal.html');
+  await page.goto('/');
 
   const modal = await openFirstDatasetModal(page, APP.firstDatasetName);
 

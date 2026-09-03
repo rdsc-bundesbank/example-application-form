@@ -10,8 +10,6 @@ export const APP = {
   appId: 'research-form-example',
   /** branding.title rendered as the page <h1>. */
   title: 'Research Data Application',
-  /** Entry points served by Vite dev (external, internal). */
-  paths: ['/', '/internal.html'] as const,
   attachmentLabel: /Research proposal/i,
   attachmentFile: {
     name: 'proposal.pdf',
