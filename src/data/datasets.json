@@ -1,0 +1,110 @@
+[
+  {
+    "abbreviation": "HELM",
+    "name": "Household Economics & Living-standards Monitor",
+    "periodicity": "Annual",
+    "start_year": 2005,
+    "end_year": 2023,
+    "accessType": "Onsite",
+    "containsPersonalInformation": true,
+    "category": "Households",
+    "availableTo": "All",
+    "identifiers": ["PERSON_ID", "HH_ID"]
+  },
+  {
+    "abbreviation": "FIRM",
+    "name": "Firm Register & Investment Microdata",
+    "periodicity": "Quarterly",
+    "start_year": 1998,
+    "end_year": 2024,
+    "accessType": "Remote",
+    "containsPersonalInformation": false,
+    "category": "Enterprises",
+    "availableTo": "All",
+    "identifiers": ["FIRM_ID", "VAT_ID"]
+  },
+  {
+    "abbreviation": "TRADE",
+    "name": "International Trade Flows",
+    "periodicity": "Monthly",
+    "start_year": 2010,
+    "end_year": 2024,
+    "accessType": "Secure onsite",
+    "containsPersonalInformation": false,
+    "category": "Enterprises",
+    "availableTo": "All",
+    "identifiers": ["FIRM_ID", "PRODUCT_CODE"]
+  },
+  {
+    "abbreviation": "BANK",
+    "name": "Banking Supervision Returns",
+    "periodicity": "Monthly",
+    "start_year": 2014,
+    "end_year": 2024,
+    "accessType": "Onsite",
+    "containsPersonalInformation": false,
+    "category": "Banks",
+    "identifiers": ["BANK_ID"]
+  },
+  {
+    "abbreviation": "CREDIT",
+    "name": "Credit Register",
+    "periodicity": "Quarterly",
+    "start_year": 2012,
+    "end_year": 2024,
+    "accessType": "Onsite",
+    "containsPersonalInformation": false,
+    "category": "Banks",
+    "availableTo": "All",
+    "identifiers": ["FIRM_ID", "BANK_ID"],
+    "extraSchemaKey": "creditVariableSelection",
+    "extraRendererKey": "creditVariableSelection",
+    "parts": [
+      { "abbreviation": "LOANS", "description": "Loan-level exposures" },
+      { "abbreviation": "COLLATERAL", "description": "Collateral records" },
+      { "abbreviation": "DEFAULTS", "description": "Default and arrears events" }
+    ],
+    "extraFields": [
+      {
+        "name": "observation_from",
+        "type": "integer",
+        "label": "Observation period from (YYYY)",
+        "placeholder": "e.g. 2012",
+        "row": "observation_period",
+        "col": 6,
+        "required": true,
+        "min": 1900
+      },
+      {
+        "name": "observation_to",
+        "type": "integer",
+        "label": "Observation period to (YYYY)",
+        "placeholder": "e.g. 2024",
+        "row": "observation_period",
+        "col": 6,
+        "required": true,
+        "min": 1900
+      },
+      {
+        "name": "lending_scope",
+        "type": "select",
+        "label": "Which lending should be included?",
+        "col": 12,
+        "required": true,
+        "options": [
+          { "label": "External: lending outside a lender's group", "value": "external" },
+          { "label": "Internal: lending within a lender's group", "value": "internal" },
+          { "label": "Total: sum of internal and external debt", "value": "total" }
+        ]
+      },
+      {
+        "name": "total_breakdown",
+        "type": "textarea",
+        "label": "Briefly describe how you will use the combined internal + external figures.",
+        "col": 12,
+        "rows": 2,
+        "required": true
+      }
+    ]
+  }
+]

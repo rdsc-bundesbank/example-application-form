@@ -1,0 +1,8 @@
+{
+  "PERSON_ID": "Pseudonymous person identifier",
+  "HH_ID": "Household identifier grouping related persons",
+  "FIRM_ID": "National firm identifier",
+  "VAT_ID": "Value-added-tax registration number",
+  "BANK_ID": "Supervised credit institution identifier",
+  "PRODUCT_CODE": "Harmonised product classification code"
+}

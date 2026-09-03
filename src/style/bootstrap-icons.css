@@ -1,0 +1,34 @@
+.bi {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  font-family: Arial, sans-serif;
+  font-style: normal;
+  line-height: 1;
+  text-align: center;
+}
+
+.bi-arrow-counterclockwise::before { content: '\21BA'; }
+.bi-arrow-down::before { content: '\2193'; }
+.bi-arrow-repeat::before { content: '\21BB'; }
+.bi-arrow-up::before { content: '\2191'; }
+.bi-check2-circle::before,
+.bi-check-circle-fill::before { content: '\2713'; }
+.bi-check-lg::before { content: '\2713'; }
+.bi-chevron-down::before { content: '\2304'; }
+.bi-chevron-up::before { content: '\2303'; }
+.bi-download::before { content: '\21E9'; }
+.bi-file-earmark-zip::before { content: '\1F5CE'; }
+.bi-hand-index-thumb::before { content: '\261D'; }
+.bi-info-circle-fill::before { content: 'i'; font-weight: bold; }
+.bi-pencil-fill::before { content: '\270E'; }
+.bi-person-fill::before { content: '\1F464'; }
+.bi-plus-lg::before { content: '+'; }
+.bi-star-fill::before { content: '\2605'; }
+.bi-trash-fill::before { content: '\1F5D1'; }
+.bi-upload::before { content: '\21E7'; }
+.bi-x-circle-fill::before,
+.bi-x-lg::before { content: '\00D7'; }
+.bi-zoom-in::before { content: '\2295'; }
+.bi-zoom-out::before { content: '\2296'; }
