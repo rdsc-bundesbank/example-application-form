@@ -43,15 +43,13 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
+      # Only the browser is downloaded. No --with-deps: the ubuntu-24.04 runner image
+      # already has Chromium's system libraries (it ships Google Chrome), and the
+      # apt install of the extra fonts was slow enough to time the job out.
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         timeout-minutes: 5
-        run: npx playwright install --with-deps chromium
-      # On a cache hit only the system libraries still need installing.
-      - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        timeout-minutes: 5
-        run: npx playwright install-deps chromium
+        run: npx playwright install chromium
       - run: npm test
       # Failed runs do not deploy, so keep their report as a downloadable artifact.
       - name: Upload Playwright report (failed tests)
