@@ -1,10 +1,13 @@
 name: Test and deploy
 
-# Runs the Playwright tests and publishes the built example site to GitHub Pages.
+# Runs the Playwright tests and publishes the built example site to GitHub Pages,
+# with the Playwright HTML report under /test-report/.
+# Pull requests run the tests and build but do not deploy.
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,9 +15,10 @@ permissions:
   pages: write
   id-token: write
 
-# Allow one concurrent deployment; newer pushes cancel in-progress runs.
+# One run per branch or PR; newer pushes cancel in-progress runs. PR runs use
+# their own group, so they never cancel a deployment from main.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -29,14 +33,17 @@ jobs:
       - run: npm install
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - name: Upload Playwright report
-        if: ${{ !cancelled() }}
+      # Failed runs do not deploy, so keep their report as a downloadable artifact.
+      - name: Upload Playwright report (failed tests)
+        if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
       - run: npm run build
+      - name: Add Playwright report to the site
+        run: cp -r playwright-report dist/test-report
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
