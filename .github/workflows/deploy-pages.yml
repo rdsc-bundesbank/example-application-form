@@ -25,13 +25,33 @@ jobs:
   test-and-build:
     # Pinned: Playwright 1.54 cannot install browsers on ubuntu-26.04 (now ubuntu-latest).
     runs-on: ubuntu-24.04
+    # Fail within minutes if a download hangs, instead of GitHub's 6-hour default.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm install
-      - run: npx playwright install --with-deps chromium
+      # Cache the Chromium download between runs, keyed on OS, CPU and Playwright version.
+      - name: Get Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 5
+        run: npx playwright install --with-deps chromium
+      # On a cache hit only the system libraries still need installing.
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        timeout-minutes: 5
+        run: npx playwright install-deps chromium
       - run: npm test
       # Failed runs do not deploy, so keep their report as a downloadable artifact.
       - name: Upload Playwright report (failed tests)
@@ -52,6 +72,7 @@ jobs:
     needs: test-and-build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
