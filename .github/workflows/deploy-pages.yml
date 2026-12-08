@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      # Cache the Chromium download between runs, keyed on the Playwright version.
+      # Cache the Chromium download between runs, keyed on OS, CPU and Playwright version.
       - name: Get Playwright version
         id: playwright
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -42,7 +42,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ env.ImageOS }}-${{ steps.playwright.outputs.version }}
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         timeout-minutes: 5
