@@ -50,3 +50,17 @@ export async function openFirstDatasetModal(page: Page, rowText?: RegExp): Promi
   await expect(modal).toBeVisible();
   return modal;
 }
+
+/** Chooses a reason in the "Data access" dropdown (react-select) by its label. */
+export async function chooseAccessReason(page: Page, reason: RegExp): Promise<void> {
+  await page.locator('.card', { hasText: 'Data access' }).first().locator('input[id^="react-select"]').click();
+  await page.getByRole('option', { name: reason }).click();
+}
+
+/** Answers "Do you intend to make the research results available...?" (Yes/No). */
+export async function answerPublication(page: Page, answer: 'Yes' | 'No'): Promise<void> {
+  await page
+    .locator('.form-check', { has: page.getByText(answer, { exact: true }) })
+    .locator('input[type="radio"]')
+    .check();
+}

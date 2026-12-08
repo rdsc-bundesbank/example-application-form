@@ -14,6 +14,8 @@ export default defineConfig({
   use: {
     trace: 'on-first-retry',
     screenshot: 'on',
+    // A video of every test, so the report shows each one in action.
+    video: { mode: 'on', size: { width: 1280, height: 720 } },
   },
   projects: [
     {
